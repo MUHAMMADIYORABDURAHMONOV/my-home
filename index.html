@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>MY HOME — Zamonaviy Mebel va Uy Interyeri Do‘koni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./responsive.css" />
+</head>
+<body>
+  <!-- Bildirishnomalar konteyneri -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Yuqori xizmat paneli -->
+  <div class="top-utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-info">
+        <span><i class="fa-solid fa-truck-fast"></i> <span data-i18n="topDelivery">Toshkent va barcha viloyatlarga yetkazib berish</span></span>
+        <span class="demo-badge"><i class="fa-solid fa-flask"></i> <span data-i18n="demoModeShort">DEMO REJIM</span></span>
+      </div>
+      <div class="utility-controls">
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Rejimni almashtirish">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+          <span id="themeLabel" data-i18n="darkMode">Tungi rejim</span>
+        </button>
+        <div class="lang-select-wrap">
+          <label for="languageSelect" class="sr-only" data-i18n="selectLanguage">Tilni tanlang</label>
+          <select id="languageSelect" class="lang-select" aria-label="Tilni tanlang">
+            <option value="uz">🇺🇿 O‘zbek tili</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="ru">🇷🇺 Русский</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Asosiy Header va Navbar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-main">
+      <a href="#home" class="brand-logo" aria-label="MY HOME Bosh sahifa">
+        <span class="brand-mark"><i class="fa-solid fa-couch"></i></span>
+        <span class="brand-text">
+          <strong>MY HOME</strong>
+          <small data-i18n="brandTagline">INTERIOR &amp; FURNITURE</small>
+        </span>
+      </a>
+
+      <div class="header-quick-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+          type="text"
+          id="headerSearchInput"
+          placeholder="Mahsulot nomini yozing (masalan: divan, stol, shkaf)..."
+          data-i18n-placeholder="headerSearchPlaceholder"
+          autocomplete="off"
+        />
+        <button type="button" id="clearHeaderSearchBtn" class="icon-clear-btn hidden" aria-label="Qidiruvni tozalash">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="openWishlistHeaderBtn" class="action-pill" data-nav-target="#wishlistSection">
+          <i class="fa-regular fa-heart"></i>
+          <span data-i18n="navWishlist">Sevimlilar</span>
+          <span class="badge-count" id="wishlistCountBadge">0</span>
+        </button>
+
+        <button type="button" id="openCartHeaderBtn" class="action-pill action-pill-gold" data-open-cart="true">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span data-i18n="navCart">Savatcha</span>
+          <span class="badge-count" id="cartCountBadge">0</span>
+        </button>
+
+        <div id="authGuestButtons" class="auth-buttons-group">
+          <button type="button" id="openLoginModalBtn" class="btn-outline-sm" data-i18n="navLogin">Kirish</button>
+          <button type="button" id="openRegisterModalBtn" class="btn-gold-sm" data-i18n="navRegister">Ro‘yxatdan o‘tish</button>
+        </div>
+
+        <div id="authUserProfile" class="user-profile-chip hidden">
+          <i class="fa-solid fa-user-check"></i>
+          <span id="loggedUserName">Foydalanuvchi</span>
+          <button type="button" id="logoutUserBtn" class="btn-link-danger" data-i18n="logoutBtn">Chiqish</button>
+        </div>
+
+        <button type="button" id="hamburgerBtn" class="hamburger-btn" aria-label="Menyuni ochish" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- To‘liq Navbar menyusi -->
+    <nav class="main-nav" id="mainNav" aria-label="Asosiy navigatsiya">
+      <div class="container nav-scroll-wrap">
+        <ul class="nav-list" id="navList">
+          <li><a href="#home" class="nav-link active" data-i18n="navHome">Bosh sahifa</a></li>
+          <li><a href="#catalogSection" class="nav-link" data-filter-preset="all" data-i18n="navAllProducts">Barcha mahsulotlar</a></li>
+          <li><a href="#catalogSection" class="nav-link" data-filter-preset="divan" data-i18n="navFurniture">Mebellar</a></li>
+          <li><a href="#catalogSection" class="nav-link" data-filter-preset="yotoqxona" data-i18n="navBedroom">Yotoqxona</a></li>
+          <li><a href="#catalogSection" class="nav-link" data-filter-preset="mehmonxona" data-i18n="navLivingRoom">Mehmonxona</a></li>
+          <li><a href="#catalogSection" class="nav-link" data-filter-preset="oshxona" data-i18n="navKitchen">Oshxona</a></li>
+          <li><a href="#catalogSection" class="nav-link" data-filter-preset="stol-stul" data-i18n="navTablesChairs">Stol va stullar</a></li>
+          <li><a href="#catalogSection" class="nav-link" data-filter-preset="shkaf" data-i18n="navWardrobes">Shkaflar</a></li>
+          <li><a href="#catalogSection" class="nav-link" data-filter-preset="chiroq-dekor" data-i18n="navLighting">Chiroqlar</a></li>
+          <li><a href="#discountsSection" class="nav-link nav-link-sale" data-i18n="navDiscounts">Chegirmalar</a></li>
+          <li><a href="#aboutSection" class="nav-link" data-i18n="navAbout">Biz haqimizda</a></li>
+          <li><a href="#contactSection" class="nav-link" data-i18n="navContact">Aloqa</a></li>
+          <li class="nav-mobile-only"><a href="#wishlistSection" class="nav-link" data-i18n="navWishlist">Sevimlilar</a></li>
+          <li class="nav-mobile-only"><a href="#cartDrawer" class="nav-link" data-open-cart="true" data-i18n="navCart">Savatcha</a></li>
+          <li class="nav-mobile-only"><a href="#loginModal" class="nav-link" data-open-modal="loginModal" data-i18n="navLogin">Kirish</a></li>
+          <li class="nav-mobile-only"><a href="#registerModal" class="nav-link" data-open-modal="registerModal" data-i18n="navRegister">Ro‘yxatdan o‘tish</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="mainContent">
+    <!-- 6. BOSH SAHIFA / HERO BANNER -->
+    <section id="home" class="hero-section">
+      <div class="hero-bg-layer">
+        <img src="images/hero-interior.jpg" alt="MY HOME zamonaviy uy interyeri" class="hero-bg-img" />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-text-box">
+          <span class="hero-eyebrow" data-i18n="heroEyebrow">MY HOME PREMIUM COLLECTION</span>
+          <h1 class="hero-title" data-i18n="heroTitle">Uyingiz uchun eng yaxshi tanlov!</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Zamonaviy divanlar, nafis yotoqxona garniturlari, mustahkam stol-stullar va uy interyeri uchun 60+ saralangan mahsulotlar.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#catalogSection" id="heroSeeProductsBtn" class="btn-primary-gold" data-i18n="seeProductsBtn">
+              <i class="fa-solid fa-arrow-right"></i> Mahsulotlarni ko‘rish
+            </a>
+            <a href="#discountsSection" id="heroSeeDiscountsBtn" class="btn-secondary-light" data-i18n="seeDiscountsBtn">
+              <i class="fa-solid fa-tags"></i> Chegirmalarni ko‘rish
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat-item">
+              <strong id="heroProductTotalCount">60+</strong>
+              <span data-i18n="statProducts">Mahsulotlar</span>
+            </div>
+            <div class="hero-stat-item">
+              <strong>8</strong>
+              <span data-i18n="statCategories">Asosiy kategoriya</span>
+            </div>
+            <div class="hero-stat-item">
+              <strong>24/7</strong>
+              <span data-i18n="statSupport">Mijozlarga xizmat</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-featured-card">
+          <div class="hero-card-badge" data-i18n="featuredCardBadge">Tanlangan interyer</div>
+          <img src="images/product-01.jpg" alt="Zamonaviy 3 kishilik divan" class="hero-card-img" />
+          <div class="hero-card-body">
+            <h2 data-i18n="heroCardTitle">Zamonaviy 3 kishilik divan</h2>
+            <p data-i18n="heroCardDesc">Tabiiy yog‘och karkas va yumshoq mato bilan ishlangan premium model.</p>
+            <button type="button" id="heroQuickInspectBtn" class="btn-text-gold" data-product-id="1" data-i18n="viewDetails">
+              Batafsil ko‘rish <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mashhur kategoriyalar -->
+    <section id="popularCategoriesSection" class="section-block categories-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="categoriesTag">KATEGORIYALAR</span>
+            <h2 class="section-title" data-i18n="popularCategoriesTitle">Mashhur kategoriyalar</h2>
+          </div>
+          <p class="section-desc" data-i18n="popularCategoriesDesc">Uyning har bir xonasi uchun puxta o‘ylangan mebel va jihozlar to‘plami.</p>
+        </div>
+        <div id="popularCategoriesGrid" class="categories-grid"></div>
+      </div>
+    </section>
+
+    <!-- Yangi kelgan mahsulotlar -->
+    <section id="newArrivalsSection" class="section-block showcase-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="newTag">YANGILIKLAR</span>
+            <h2 class="section-title" data-i18n="newArrivalsTitle">Yangi kelgan mahsulotlar</h2>
+          </div>
+          <button type="button" class="btn-outline-sm" data-jump-catalog="newest" data-i18n="viewAll">Barchasini ko‘rish</button>
+        </div>
+        <div id="newArrivalsGrid" class="products-grid"></div>
+      </div>
+    </section>
+
+    <!-- Eng ko‘p sotilgan mahsulotlar -->
+    <section id="bestSellersSection" class="section-block showcase-section alt-surface">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="bestsellerTag">XIT MAHSULOTLAR</span>
+            <h2 class="section-title" data-i18n="bestSellersTitle">Eng ko‘p sotilgan mahsulotlar</h2>
+          </div>
+          <button type="button" class="btn-outline-sm" data-jump-catalog="popular" data-i18n="viewAll">Barchasini ko‘rish</button>
+        </div>
+        <div id="bestSellersGrid" class="products-grid"></div>
+      </div>
+    </section>
+
+    <!-- Tavsiya etilgan mahsulotlar -->
+    <section id="recommendedSection" class="section-block showcase-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="recommendedTag">DIZAYNER TANLOVI</span>
+            <h2 class="section-title" data-i18n="recommendedTitle">Tavsiya etilgan mahsulotlar</h2>
+          </div>
+          <button type="button" class="btn-outline-sm" data-jump-catalog="rating" data-i18n="viewAll">Barchasini ko‘rish</button>
+        </div>
+        <div id="recommendedGrid" class="products-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7 & 8. ASOSIY KATALOG: QIDIRUV, FILTRLASH, SARALASH VA 60+ MAHSULOT -->
+    <section id="catalogSection" class="section-block catalog-section alt-surface">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="catalogTag">KATALOG</span>
+            <h2 class="section-title" data-i18n="catalogTitle">Barcha mahsulotlar</h2>
+          </div>
+          <div class="catalog-meta-info">
+            <span id="catalogResultCount">0 ta mahsulot topildi</span>
+          </div>
+        </div>
+
+        <!-- Qidiruv, filtrlar va saralash paneli -->
+        <div class="filter-panel" id="filterPanel">
+          <div class="filter-top-row">
+            <div class="filter-search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input
+                type="text"
+                id="catalogSearchInput"
+                placeholder="Mahsulot nomi bo‘yicha qidirish..."
+                data-i18n-placeholder="catalogSearchPlaceholder"
+              />
+            </div>
+
+            <div class="filter-sort-box">
+              <label for="sortSelect" data-i18n="sortLabel">Saralash:</label>
+              <select id="sortSelect" class="form-select">
+                <option value="popular" data-i18n="sortPopular">Eng mashhurlari</option>
+                <option value="price-asc" data-i18n="sortPriceAsc">Arzonidan qimmatiga</option>
+                <option value="price-desc" data-i18n="sortPriceDesc">Qimmatidan arzoniga</option>
+                <option value="newest" data-i18n="sortNewest">Eng yangilari</option>
+                <option value="rating-desc" data-i18n="sortRatingDesc">Eng yuqori reytinglilar</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-grid">
+            <!-- Kategoriya bo‘yicha -->
+            <div class="filter-group">
+              <label for="filterCategory" data-i18n="filterCategoryLabel">Kategoriya</label>
+              <select id="filterCategory" class="form-select">
+                <option value="all" data-i18n="allCategories">Barcha kategoriyalar</option>
+                <option value="divan" data-i18n="catDivan">Divan va yumshoq mebellar</option>
+                <option value="yotoqxona" data-i18n="catBedroom">Yotoqxona mebellari</option>
+                <option value="oshxona" data-i18n="catKitchen">Oshxona mebellari</option>
+                <option value="stol-stul" data-i18n="catTablesChairs">Stol va stullar</option>
+                <option value="mehmonxona" data-i18n="catLiving">Mehmonxona mebellari</option>
+                <option value="chiroq-dekor" data-i18n="catDecor">Uy jihozlari va dekor</option>
+                <option value="shkaf" data-i18n="catExtra">Qo‘shimcha mahsulotlar</option>
+              </select>
+            </div>
+
+            <!-- Rang bo‘yicha -->
+            <div class="filter-group">
+              <label for="filterColor" data-i18n="filterColorLabel">Rang</label>
+              <select id="filterColor" class="form-select">
+                <option value="all" data-i18n="allColors">Barcha ranglar</option>
+                <option value="Oq" data-i18n="colorWhite">Oq</option>
+                <option value="Qora" data-i18n="colorBlack">Qora</option>
+                <option value="Bej" data-i18n="colorBeige">Bej</option>
+                <option value="Jigarrang" data-i18n="colorBrown">Jigarrang</option>
+                <option value="Oltin" data-i18n="colorGold">Oltin</option>
+                <option value="Kulrang" data-i18n="colorGray">Kulrang</option>
+              </select>
+            </div>
+
+            <!-- Material bo‘yicha -->
+            <div class="filter-group">
+              <label for="filterMaterial" data-i18n="filterMaterialLabel">Material</label>
+              <select id="filterMaterial" class="form-select">
+                <option value="all" data-i18n="allMaterials">Barcha materiallar</option>
+                <option value="Yog‘och" data-i18n="matWood">Yog‘och</option>
+                <option value="MDF va Yog‘och" data-i18n="matMdfWood">MDF va Yog‘och</option>
+                <option value="Mato va Yog‘och" data-i18n="matFabricWood">Mato va Yog‘och</option>
+                <option value="Metall va Yog‘och" data-i18n="matMetalWood">Metall va Yog‘och</option>
+                <option value="Shisha va Metall" data-i18n="matGlassMetal">Shisha va Metall</option>
+                <option value="To‘qimachilik" data-i18n="matTextile">To‘qimachilik</option>
+              </select>
+            </div>
+
+            <!-- O‘lcham bo‘yicha -->
+            <div class="filter-group">
+              <label for="filterSize" data-i18n="filterSizeLabel">O‘lcham</label>
+              <select id="filterSize" class="form-select">
+                <option value="all" data-i18n="allSizes">Barcha o‘lchamlar</option>
+                <option value="Kichik" data-i18n="sizeSmall">Kichik / ixcham</option>
+                <option value="O‘rta" data-i18n="sizeMedium">O‘rta</option>
+                <option value="Katta" data-i18n="sizeLarge">Katta / keng</option>
+              </select>
+            </div>
+
+            <!-- Reyting bo‘yicha -->
+            <div class="filter-group">
+              <label for="filterRating" data-i18n="filterRatingLabel">Reyting</label>
+              <select id="filterRating" class="form-select">
+                <option value="0" data-i18n="allRatings">Barcha reytinglar</option>
+                <option value="4.5">4.5 ★+</option>
+                <option value="4.7">4.7 ★+</option>
+                <option value="4.8">4.8 ★+</option>
+              </select>
+            </div>
+
+            <!-- Narx oralig‘i (Min - Max) -->
+            <div class="filter-group price-range-group">
+              <label data-i18n="filterPriceLabel">Narx oralig‘i (so‘m)</label>
+              <div class="price-inputs">
+                <input type="number" id="filterMinPrice" class="form-input" placeholder="Min" min="0" step="10000" />
+                <span>—</span>
+                <input type="number" id="filterMaxPrice" class="form-input" placeholder="Max" min="0" step="10000" />
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-bottom-row">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="filterDiscountOnly" />
+              <span data-i18n="discountOnlyLabel">Faqat chegirmadagi mahsulotlar</span>
+            </label>
+
+            <div class="filter-actions">
+              <button type="button" id="applyFiltersBtn" class="btn-gold-sm" data-i18n="applyFiltersBtn">Filtrlarni qo‘llash</button>
+              <button type="button" id="resetFiltersBtn" class="btn-outline-sm" data-i18n="resetFiltersBtn">Tozalash</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mahsulot kartalari -->
+        <div id="catalogProductsGrid" class="products-grid"></div>
+
+        <!-- Sahifalash / Hammasini ko‘rsatish -->
+        <div id="catalogPaginationBar" class="catalog-pagination">
+          <button type="button" id="toggleAllProductsBtn" class="btn-primary-gold" data-i18n="showAll60Btn">
+            Barcha mahsulotlarni ko‘rsatish
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. CHEGIRMALAR BO‘LIMI -->
+    <section id="discountsSection" class="section-block discounts-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag section-tag-gold" data-i18n="discountsTag">MAXSUS TAKLIFLAR</span>
+            <h2 class="section-title" data-i18n="discountsTitle">Chegirmadagi mahsulotlar</h2>
+          </div>
+          <p class="section-desc" data-i18n="discountsDesc">Eski narx, yangi narx va chegirma foizi bilan maxsus tanlangan mahsulotlar.</p>
+        </div>
+        <div id="discountsGrid" class="products-grid"></div>
+      </div>
+    </section>
+
+    <!-- 11. SEVIMLILAR BO‘LIMI -->
+    <section id="wishlistSection" class="section-block wishlist-section alt-surface">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="wishlistTag">SAQLANGANLAR</span>
+            <h2 class="section-title" data-i18n="wishlistTitle">Sevimli mahsulotlar</h2>
+          </div>
+          <button type="button" id="clearWishlistBtn" class="btn-outline-sm" data-i18n="clearWishlistBtn">Sevimlilarni tozalash</button>
+        </div>
+        <div id="wishlistGrid" class="products-grid"></div>
+        <div id="wishlistEmptyState" class="empty-state-box">
+          <i class="fa-regular fa-heart"></i>
+          <h3 data-i18n="wishlistEmptyTitle">Sevimlilar ro‘yxati hozircha bo‘sh</h3>
+          <p data-i18n="wishlistEmptyDesc">Mahsulot kartasidagi yurakcha belgisini bosib, yoqtirgan buyumlaringizni saqlab qo‘ying.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15. YETKAZIB BERISH VA TO‘LOV -->
+    <section id="deliveryPaymentSection" class="section-block delivery-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="deliveryTag">SERVIS VA KAFOLAT</span>
+            <h2 class="section-title" data-i18n="deliveryTitle">Yetkazib berish va to‘lov</h2>
+          </div>
+          <span class="demo-callout-pill"><i class="fa-solid fa-circle-info"></i> <span data-i18n="demoPaymentNotice">To‘lov tizimi demo rejimda ishlaydi (haqiqiy yechim amalga oshirilmaydi)</span></span>
+        </div>
+
+        <div class="info-cards-grid">
+          <article class="info-card">
+            <div class="info-card-icon"><i class="fa-solid fa-truck"></i></div>
+            <h3 data-i18n="deliveryTermsTitle">Yetkazib berish shartlari</h3>
+            <p data-i18n="deliveryTermsDesc">Buyurtmalar 1–3 ish kuni ichida ehtiyotkorlik bilan qadoqlanib manzilga yetkaziladi. Katta hajmli mebellarni olib chiqish va yig‘ish kelishuv asosida amalga oshiriladi.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+            <h3 data-i18n="deliveryRegionsTitle">Yetkazib berish hududlari</h3>
+            <p data-i18n="deliveryRegionsDesc">Toshkent shahri va Toshkent viloyati hamda O‘zbekistonning barcha viloyatlari bo‘ylab logistika hamkorlari orqali yetkazib beramiz.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card-icon"><i class="fa-solid fa-boxes-packing"></i></div>
+            <h3 data-i18n="orderStatusTitle">Buyurtma holati haqida ma’lumot</h3>
+            <p data-i18n="orderStatusDesc">Buyurtma rasmiylashtirilgach, menejerimiz telefon orqali bog‘lanib, «Qabul qilindi», «Tayyorlanmoqda», «Yo‘lda» va «Topshirildi» bosqichlari bo‘yicha xabardor qiladi.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card-icon"><i class="fa-solid fa-credit-card"></i></div>
+            <h3 data-i18n="paymentMethodsTitle">To‘lov usullari</h3>
+            <p data-i18n="paymentMethodsDesc">Naqd pul, bank kartasi (Demo), onlayn o‘tkazma (Demo) va bo‘lib to‘lash (Demo) variantlari mavjud. Haqiqiy moliyaviy tranzaksiya bajarilmaydi.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card-icon"><i class="fa-solid fa-rotate-left"></i></div>
+            <h3 data-i18n="returnRulesTitle">Qaytarish va almashtirish qoidalari</h3>
+            <p data-i18n="returnRulesDesc">Mahsulot asl holatida, ishlatilmagan va qadoqlanishi buzilmagan holda 14 kalendar kun ichida qaytarilishi yoki boshqa modelga almashtirilishi mumkin.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16. MIJOZLAR FIKRI -->
+    <section id="reviewsSection" class="section-block reviews-section alt-surface">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="reviewsTag">FIKRLAR</span>
+            <h2 class="section-title" data-i18n="reviewsTitle">Mijozlar fikri</h2>
+          </div>
+          <p class="section-desc" data-i18n="reviewsDemoNote">Quyidagi namunaviy fikrlar demo ma’lumotlar hisoblanadi; o‘z fikringizni pastdagi forma orqali qo‘shishingiz mumkin.</p>
+        </div>
+
+        <div class="reviews-layout">
+          <div id="reviewsGrid" class="reviews-grid"></div>
+
+          <form id="addReviewForm" class="review-form-card" novalidate>
+            <h3 data-i18n="addReviewTitle">Fikr qoldirish</h3>
+            <p class="form-hint" data-i18n="addReviewSubtitle">Xarid yoki interyer tajribangiz bilan bo‘lishing (demo/mahalliy saqlash).</p>
+
+            <div class="form-group">
+              <label for="reviewAuthorName" data-i18n="yourNameLabel">Ismingiz *</label>
+              <input type="text" id="reviewAuthorName" class="form-input" required placeholder="Masalan: Azizbek Karimov" />
+              <small class="error-text" id="reviewNameError"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="reviewProductSelect" data-i18n="purchasedProductLabel">Xarid qilingan mahsulot *</label>
+              <select id="reviewProductSelect" class="form-select" required></select>
+            </div>
+
+            <div class="form-group">
+              <label for="reviewRatingSelect" data-i18n="ratingLabel">Yulduzli reyting *</label>
+              <select id="reviewRatingSelect" class="form-select">
+                <option value="5">★★★★★ (5.0)</option>
+                <option value="4">★★★★☆ (4.0)</option>
+                <option value="3">★★★☆☆ (3.0)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="reviewCommentText" data-i18n="reviewTextLabel">Fikr matni *</label>
+              <textarea id="reviewCommentText" class="form-textarea" rows="4" required placeholder="Mahsulot sifati, yetkazib berish va ko‘rinishi haqida yozing..."></textarea>
+              <small class="error-text" id="reviewCommentError"></small>
+            </div>
+
+            <button type="submit" class="btn-primary-gold full-width" data-i18n="submitReviewBtn">
+              <i class="fa-solid fa-paper-plane"></i> Fikrni yuborish
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17. BIZ HAQIMIZDA -->
+    <section id="aboutSection" class="section-block about-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="aboutTag">BREND HAQIDA</span>
+            <h2 class="section-title" data-i18n="aboutTitle">Biz haqimizda — MY HOME</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <h3 data-i18n="aboutHistoryTitle"><i class="fa-solid fa-landmark"></i> Do‘kon tarixi</h3>
+            <p data-i18n="aboutHistoryDesc">MY HOME zamonaviy uylarga shinamlik, uyg‘unlik va uzoq muddatli qulaylik olib kirish maqsadida tashkil etilgan. Biz klassik nafislik va zamonaviy minimalizmni birlashtiramiz.</p>
+          </div>
+
+          <div class="about-card">
+            <h3 data-i18n="aboutMissionTitle"><i class="fa-solid fa-bullseye"></i> Maqsadimiz</h3>
+            <p data-i18n="aboutMissionDesc">Har bir oila o‘z didi, xona o‘lchami va byudjetiga mos ishonchli mebel hamda dekor buyumlarini bir joydan qulay tanlashini ta’minlash.</p>
+          </div>
+
+          <div class="about-card">
+            <h3 data-i18n="aboutQualityTitle"><i class="fa-solid fa-shield-halved"></i> Sifat kafolati</h3>
+            <p data-i18n="aboutQualityDesc">Mahsulotlarimiz mustahkam karkaslar, ishonchli furnitura, aşınmaya bardoshli matolar va ekologik jihatdan puxta tanlangan materiallardan tayyorlanadi.</p>
+          </div>
+
+          <div class="about-card">
+            <h3 data-i18n="aboutServiceTitle"><i class="fa-solid fa-headset"></i> Mijozlarga xizmat ko‘rsatish</h3>
+            <p data-i18n="aboutServiceDesc">Maslahat berishdan tortib buyurtmani yetkazish va joylashtirishgacha bo‘lgan har bir bosqichda mijozlarimizga e’tiborli yordam ko‘rsatamiz.</p>
+          </div>
+
+          <div class="about-card about-card-wide">
+            <h3 data-i18n="aboutWhyUsTitle"><i class="fa-solid fa-award"></i> Nima uchun bizni tanlash kerak?</h3>
+            <ul class="why-us-list">
+              <li data-i18n="whyUs1">60 dan ortiq turli xona va vazifalar uchun saralangan mahsulotlar katalogi.</li>
+              <li data-i18n="whyUs2">Oq, qora, bej, jigarrang va oltin rang uyg‘unligidagi zamonaviy interyer yechimlari.</li>
+              <li data-i18n="whyUs3">Shaffof narxlar, muntazam aksiyalar va qulay qidiruv-filtrlash tizimi.</li>
+              <li data-i18n="whyUs4">Mijoz fikrlariga asoslangan doimiy yangilanib boruvchi assortiment.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 19. FAQ — SAVOL-JAVOB -->
+    <section id="faqSection" class="section-block faq-section alt-surface">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="faqTag">YORDAM MARKAZI</span>
+            <h2 class="section-title" data-i18n="faqTitle">Ko‘p beriladigan savollar (FAQ)</h2>
+          </div>
+        </div>
+
+        <div id="faqAccordion" class="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- 18. ALOQA BO‘LIMI -->
+    <section id="contactSection" class="section-block contact-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag" data-i18n="contactTag">BOG‘LANISH</span>
+            <h2 class="section-title" data-i18n="contactTitle">Aloqa bo‘limi</h2>
+          </div>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-details-card">
+            <h3 data-i18n="contactInfoHeading">Biz bilan bog‘laning</h3>
+
+            <ul class="contact-info-list">
+              <li>
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                  <strong data-i18n="phoneLabel">Telefon raqam:</strong>
+                  <a href="tel:+998712004567">+998 (71) 200-45-67</a>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                  <strong data-i18n="emailLabel">Email:</strong>
+                  <a href="mailto:info@myhome-interior.uz">info@myhome-interior.uz</a>
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                  <strong data-i18n="addressLabel">Do‘kon manzili:</strong>
+                  <span data-i18n="storeAddressValue">Toshkent sh., Amir Temur shoh ko‘chasi, 108-uy, MY HOME Showroom</span>
+                </div>
+              </li>
+              <li>
+                <i class="fa-brands fa-telegram"></i>
+                <div>
+                  <strong>Telegram:</strong>
+                  <a href="https://t.me/myhome_uz_official" target="_blank" rel="noopener noreferrer">@myhome_uz_official</a>
+                </div>
+              </li>
+              <li>
+                <i class="fa-brands fa-instagram"></i>
+                <div>
+                  <strong>Instagram:</strong>
+                  <a href="https://instagram.com/myhome_uz_official" target="_blank" rel="noopener noreferrer">@myhome_uz_official</a>
+                </div>
+              </li>
+            </ul>
+
+            <!-- Xarita uchun joy -->
+            <div class="map-placeholder-box" aria-label="Do‘kon joylashuvi xaritasi">
+              <div class="map-grid-bg"></div>
+              <div class="map-pin-content">
+                <i class="fa-solid fa-map-pin"></i>
+                <strong data-i18n="mapPinTitle">MY HOME Showroom — Toshkent</strong>
+                <span data-i18n="mapPinCoords">41.3385° N, 69.2846° E (Interaktiv xarita joyi)</span>
+                <a href="https://maps.google.com/?q=Tashkent+Amir+Temur+108" target="_blank" rel="noopener noreferrer" class="btn-outline-sm" data-i18n="openInMaps">
+                  Xaritada ochish
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form id="contactForm" class="contact-form-card" novalidate>
+            <h3 data-i18n="contactFormTitle">Xabar yuborish</h3>
+            <p class="form-hint" data-i18n="contactFormDesc">Savolingiz yoki maxsus buyurtma bo‘yicha so‘rovingizni qoldiring.</p>
+
+            <div class="form-group">
+              <label for="contactName" data-i18n="yourNameLabel">Ismingiz *</label>
+              <input type="text" id="contactName" class="form-input" required />
+              <small class="error-text" id="contactNameError"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="contactPhone" data-i18n="phoneLabel">Telefon raqam *</label>
+              <input type="tel" id="contactPhone" class="form-input" placeholder="+998 90 123 45 67" required />
+              <small class="error-text" id="contactPhoneError"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="contactEmail" data-i18n="emailLabel">Email *</label>
+              <input type="email" id="contactEmail" class="form-input" placeholder="name@example.com" required />
+              <small class="error-text" id="contactEmailError"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage" data-i18n="messageLabel">Xabar *</label>
+              <textarea id="contactMessage" class="form-textarea" rows="4" required></textarea>
+              <small class="error-text" id="contactMessageError"></small>
+            </div>
+
+            <button type="submit" class="btn-primary-gold full-width" data-i18n="sendMessageBtn">
+              <i class="fa-solid fa-paper-plane"></i> Xabarni yuborish
+            </button>
+
+            <div id="contactFormSuccess" class="form-success-banner hidden">
+              <i class="fa-solid fa-circle-check"></i>
+              <span data-i18n="contactSuccessMsg">Xabaringiz muvaffaqiyatli yuborildi! Tez orada siz bilan bog‘lanamiz.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 20. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a href="#home" class="brand-logo footer-logo">
+          <span class="brand-mark"><i class="fa-solid fa-couch"></i></span>
+          <span class="brand-text">
+            <strong>MY HOME</strong>
+            <small data-i18n="brandTagline">INTERIOR &amp; FURNITURE</small>
+          </span>
+        </a>
+        <p class="footer-about-text" data-i18n="footerAboutText">
+          Zamonaviy mebel, yumshoq divanlar, stol-stullar va uy interyeri buyumlari do‘koni.
+        </p>
+        <div class="social-links-row">
+          <a href="https://t.me/myhome_uz_official" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a href="https://instagram.com/myhome_uz_official" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footerSectionsTitle">Sayt bo‘limlari</h4>
+        <ul>
+          <li><a href="#home" data-i18n="navHome">Bosh sahifa</a></li>
+          <li><a href="#catalogSection" data-i18n="navAllProducts">Barcha mahsulotlar</a></li>
+          <li><a href="#discountsSection" data-i18n="navDiscounts">Chegirmalar</a></li>
+          <li><a href="#aboutSection" data-i18n="navAbout">Biz haqimizda</a></li>
+          <li><a href="#contactSection" data-i18n="navContact">Aloqa</a></li>
+          <li><a href="#deliveryPaymentSection" data-i18n="deliveryLinkLabel">Yetkazib berish haqida</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footerCategoriesTitle">Mahsulot kategoriyalari</h4>
+        <ul>
+          <li><a href="#catalogSection" data-filter-preset="divan" data-i18n="catDivan">Divan va yumshoq mebellar</a></li>
+          <li><a href="#catalogSection" data-filter-preset="yotoqxona" data-i18n="catBedroom">Yotoqxona mebellari</a></li>
+          <li><a href="#catalogSection" data-filter-preset="oshxona" data-i18n="catKitchen">Oshxona mebellari</a></li>
+          <li><a href="#catalogSection" data-filter-preset="stol-stul" data-i18n="catTablesChairs">Stol va stullar</a></li>
+          <li><a href="#catalogSection" data-filter-preset="mehmonxona" data-i18n="catLiving">Mehmonxona mebellari</a></li>
+          <li><a href="#catalogSection" data-filter-preset="chiroq-dekor" data-i18n="catDecor">Uy jihozlari va dekor</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footerContactTitle">Aloqa ma’lumotlari</h4>
+        <ul class="footer-contact-list">
+          <li><i class="fa-solid fa-phone"></i> <a href="tel:+998712004567">+998 (71) 200-45-67</a></li>
+          <li><i class="fa-solid fa-envelope"></i> <a href="mailto:info@myhome-interior.uz">info@myhome-interior.uz</a></li>
+          <li><i class="fa-solid fa-location-dot"></i> <span data-i18n="storeAddressShort">Toshkent sh., Amir Temur shoh ko‘chasi, 108</span></li>
+          <li><i class="fa-solid fa-truck"></i> <a href="#deliveryPaymentSection" data-i18n="deliveryLinkLabel">Yetkazib berish haqida</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p data-i18n="copyrightText">© 2026 MY HOME. Barcha huquqlar himoyalangan.</p>
+        <p class="footer-demo-note" data-i18n="footerDemoNote">Demo internet-do‘kon loyihasi — narxlar va to‘lovlar namoyish maqsadida.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 10. SAVATCHA YON OYNASI (DRAWER) -->
+  <div id="cartOverlay" class="drawer-overlay hidden"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Savatcha" aria-hidden="true">
+    <div class="drawer-header">
+      <h3><i class="fa-solid fa-bag-shopping"></i> <span data-i18n="cartTitle">Savatcha</span> (<span id="cartDrawerCount">0</span>)</h3>
+      <button type="button" id="closeCartDrawerBtn" class="close-icon-btn" aria-label="Savatchani yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div id="cartItemsContainer" class="drawer-body"></div>
+
+    <div id="cartEmptyState" class="drawer-empty">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <p data-i18n="cartEmptyText">Savatchangiz hozircha bo‘sh.</p>
+    </div>
+
+    <div class="drawer-footer" id="cartFooterBox">
+      <div class="cart-summary-row">
+        <span data-i18n="totalItemsLabel">Mahsulotlar soni:</span>
+        <strong id="cartTotalQty">0</strong>
+      </div>
+      <div class="cart-summary-row total-highlight">
+        <span data-i18n="totalPriceLabel">Umumiy narx:</span>
+        <strong id="cartTotalPrice">0 so‘m</strong>
+      </div>
+      <div class="drawer-actions-stack">
+        <button type="button" id="openCheckoutBtn" class="btn-primary-gold full-width" data-i18n="checkoutBtn">
+          <i class="fa-solid fa-check-double"></i> Buyurtma berish
+        </button>
+        <button type="button" id="clearCartBtn" class="btn-outline-sm full-width" data-i18n="clearCartBtn">
+          Savatchani tozalash
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 9. MAHSULOT HAQIDA BATAFSIL OYNA (MODAL) -->
+  <div id="productDetailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-card modal-card-lg">
+      <button type="button" class="modal-close-btn" data-close-modal="productDetailModal" aria-label="Yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="productDetailContent" class="product-detail-layout"></div>
+    </div>
+  </div>
+
+  <!-- 12. KIRISH (LOGIN) MODALI -->
+  <div id="loginModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-card modal-card-sm">
+      <button type="button" class="modal-close-btn" data-close-modal="loginModal" aria-label="Yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h2 id="loginModalTitle" class="modal-title" data-i18n="loginTitle">Hisobga kirish</h2>
+      <p class="modal-subtitle" data-i18n="loginSubtitle">Email yoki telefon raqam va parolni kiriting.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginIdentifier" data-i18n="loginIdentifierLabel">Email yoki telefon *</label>
+          <input type="text" id="loginIdentifier" class="form-input" placeholder="email@example.com yoki +998901234567" required />
+          <small class="error-text" id="loginIdentifierError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword" data-i18n="passwordLabel">Parol *</label>
+          <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required />
+          <small class="error-text" id="loginPasswordError"></small>
+        </div>
+
+        <button type="submit" class="btn-primary-gold full-width" data-i18n="navLogin">Kirish</button>
+      </form>
+
+      <p class="modal-switch-text">
+        <span data-i18n="noAccountYet">Hisobingiz yo‘qmi?</span>
+        <button type="button" id="switchToRegisterBtn" class="btn-inline-link" data-i18n="navRegister">Ro‘yxatdan o‘tish</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- 12. RO‘YXATDAN O‘TISH (REGISTER) MODALI -->
+  <div id="registerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle">
+    <div class="modal-card modal-card-md">
+      <button type="button" class="modal-close-btn" data-close-modal="registerModal" aria-label="Yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h2 id="registerModalTitle" class="modal-title" data-i18n="registerTitle">Ro‘yxatdan o‘tish</h2>
+      <p class="modal-subtitle" data-i18n="registerSubtitle">MY HOME hisobini yarating.</p>
+
+      <form id="registerForm" novalidate>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="regFirstName" data-i18n="firstNameLabel">Ism *</label>
+            <input type="text" id="regFirstName" class="form-input" required />
+            <small class="error-text" id="regFirstNameError"></small>
+          </div>
+          <div class="form-group">
+            <label for="regLastName" data-i18n="lastNameLabel">Familiya *</label>
+            <input type="text" id="regLastName" class="form-input" required />
+            <small class="error-text" id="regLastNameError"></small>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="regPhone" data-i18n="phoneLabel">Telefon raqam *</label>
+            <input type="tel" id="regPhone" class="form-input" placeholder="+998 90 123 45 67" required />
+            <small class="error-text" id="regPhoneError"></small>
+          </div>
+          <div class="form-group">
+            <label for="regEmail" data-i18n="emailLabel">Email *</label>
+            <input type="email" id="regEmail" class="form-input" placeholder="name@example.com" required />
+            <small class="error-text" id="regEmailError"></small>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="regPassword" data-i18n="passwordLabel">Parol *</label>
+            <input type="password" id="regPassword" class="form-input" placeholder="Kamida 6 ta belgi" required />
+            <small class="error-text" id="regPasswordError"></small>
+          </div>
+          <div class="form-group">
+            <label for="regConfirmPassword" data-i18n="confirmPasswordLabel">Parolni tasdiqlash *</label>
+            <input type="password" id="regConfirmPassword" class="form-input" placeholder="Parolni qayta kiriting" required />
+            <small class="error-text" id="regConfirmPasswordError"></small>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary-gold full-width" data-i18n="registerSubmitBtn">Ro‘yxatdan o‘tishni yakunlash</button>
+      </form>
+
+      <p class="modal-switch-text">
+        <span data-i18n="alreadyHaveAccount">Hisobingiz bormi?</span>
+        <button type="button" id="switchToLoginBtn" class="btn-inline-link" data-i18n="navLogin">Kirish</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- 13. BUYURTMA BERISH MODALI -->
+  <div id="checkoutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-card modal-card-lg">
+      <button type="button" class="modal-close-btn" data-close-modal="checkoutModal" aria-label="Yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h2 id="checkoutModalTitle" class="modal-title" data-i18n="checkoutTitle">Buyurtmani rasmiylashtirish</h2>
+      <p class="modal-subtitle demo-inline-note">
+        <i class="fa-solid fa-flask"></i> <span data-i18n="checkoutDemoNote">Demo rejim: haqiqiy bank/to‘lov yechimi amalga oshirilmaydi, buyurtma namoyish tariqasida qabul qilinadi.</span>
+      </p>
+
+      <div class="checkout-layout">
+        <form id="checkoutForm" class="checkout-form" novalidate>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="chkFirstName" data-i18n="firstNameLabel">Ism *</label>
+              <input type="text" id="chkFirstName" class="form-input" required />
+              <small class="error-text" id="chkFirstNameError"></small>
+            </div>
+            <div class="form-group">
+              <label for="chkLastName" data-i18n="lastNameLabel">Familiya *</label>
+              <input type="text" id="chkLastName" class="form-input" required />
+              <small class="error-text" id="chkLastNameError"></small>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="chkPhone" data-i18n="phoneLabel">Telefon raqam *</label>
+              <input type="tel" id="chkPhone" class="form-input" placeholder="+998 90 123 45 67" required />
+              <small class="error-text" id="chkPhoneError"></small>
+            </div>
+            <div class="form-group">
+              <label for="chkRegion" data-i18n="regionLabel">Viloyat *</label>
+              <select id="chkRegion" class="form-select" required>
+                <option value="" data-i18n="selectRegionOption">Viloyatni tanlang</option>
+                <option value="Toshkent shahri">Toshkent shahri</option>
+                <option value="Toshkent viloyati">Toshkent viloyati</option>
+                <option value="Samarqand viloyati">Samarqand viloyati</option>
+                <option value="Buxoro viloyati">Buxoro viloyati</option>
+                <option value="Farg‘ona viloyati">Farg‘ona viloyati</option>
+                <option value="Andijon viloyati">Andijon viloyati</option>
+                <option value="Namangan viloyati">Namangan viloyati</option>
+                <option value="Xorazm viloyati">Xorazm viloyati</option>
+                <option value="Qashqadaryo viloyati">Qashqadaryo viloyati</option>
+                <option value="Surxondaryo viloyati">Surxondaryo viloyati</option>
+                <option value="Navoiy viloyati">Navoiy viloyati</option>
+                <option value="Jizzax viloyati">Jizzax viloyati</option>
+                <option value="Sirdaryo viloyati">Sirdaryo viloyati</option>
+                <option value="Qoraqalpog‘iston Respublikasi">Qoraqalpog‘iston Respublikasi</option>
+              </select>
+              <small class="error-text" id="chkRegionError"></small>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="chkDistrict" data-i18n="districtLabel">Tuman yoki shahar *</label>
+              <input type="text" id="chkDistrict" class="form-input" required />
+              <small class="error-text" id="chkDistrictError"></small>
+            </div>
+            <div class="form-group">
+              <label for="chkDeliveryMethod" data-i18n="deliveryMethodLabel">Yetkazib berish usuli *</label>
+              <select id="chkDeliveryMethod" class="form-select" required>
+                <option value="Kuryer / Mebel transporti" data-i18n="delivCourier">Kuryer / Mebel transporti</option>
+                <option value="Showroomdan olib ketish" data-i18n="delivPickup">Showroomdan olib ketish</option>
+                <option value="Viloyat logistika xizmati" data-i18n="delivRegional">Viloyat logistika xizmati</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="chkAddress" data-i18n="fullAddressLabel">To‘liq manzil *</label>
+            <input type="text" id="chkAddress" class="form-input" placeholder="Ko‘cha, uy/xonadon raqami, mo‘ljal" required />
+            <small class="error-text" id="chkAddressError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="chkPaymentMethod" data-i18n="paymentMethodLabel">To‘lov usuli (Demo) *</label>
+            <select id="chkPaymentMethod" class="form-select" required>
+              <option value="Naqd pul (Demo)" data-i18n="payCashDemo">Naqd pul (Demo)</option>
+              <option value="Karta orqali (Demo)" data-i18n="payCardDemo">Karta orqali (Demo)</option>
+              <option value="Onlayn o‘tkazma (Demo)" data-i18n="payTransferDemo">Onlayn o‘tkazma (Demo)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="chkNote" data-i18n="orderNoteLabel">Buyurtma izohi</label>
+            <textarea id="chkNote" class="form-textarea" rows="2" placeholder="Qo‘shimcha izoh (ixtiyoriy)..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary-gold full-width" data-i18n="confirmOrderBtn">
+            <i class="fa-solid fa-check"></i> Buyurtmani tasdiqlash (Demo)
+          </button>
+        </form>
+
+        <aside class="checkout-summary-box">
+          <h3 data-i18n="orderItemsSummaryTitle">Buyurtma tarkibi</h3>
+          <div id="checkoutItemsList" class="checkout-items-list"></div>
+          <div class="checkout-totals">
+            <div class="cart-summary-row">
+              <span data-i18n="totalItemsLabel">Mahsulotlar soni:</span>
+              <strong id="checkoutTotalQty">0</strong>
+            </div>
+            <div class="cart-summary-row total-highlight">
+              <span data-i18n="totalPriceLabel">Umumiy narx:</span>
+              <strong id="checkoutTotalPrice">0 so‘m</strong>
+            </div>
+          </div>
+          <div id="checkoutSuccessBox" class="order-success-card hidden"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

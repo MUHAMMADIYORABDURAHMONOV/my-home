@@ -1,0 +1,243 @@
+/* ==========================================================================
+   MY HOME — Moslashuvchan Stil Jadvali (responsive.css)
+   Kompyuter, noutbuk, planshet, Android telefon va iPhone uchun
+   ========================================================================== */
+
+/* Katta noutbuk / kichik desktop (<= 1200px) */
+@media (max-width: 1200px) {
+    .products-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  
+    .filter-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  
+    .categories-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  /* Planshet (<= 992px) */
+  @media (max-width: 992px) {
+    .header-main {
+      flex-wrap: wrap;
+    }
+  
+    .header-quick-search {
+      order: 4;
+      flex-basis: 100%;
+      max-width: 100%;
+      margin-top: 6px;
+    }
+  
+    .hamburger-btn {
+      display: inline-flex;
+    }
+  
+    .main-nav {
+      display: none;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+  
+    .main-nav.mobile-open {
+      display: block;
+    }
+  
+    .nav-list {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      padding: 12px 0;
+    }
+  
+    .nav-link {
+      padding: 10px 14px;
+      font-size: 0.92rem;
+    }
+  
+    .nav-mobile-only {
+      display: block;
+    }
+  
+    .hero-content {
+      grid-template-columns: 1fr;
+      padding-top: 42px;
+      padding-bottom: 42px;
+    }
+  
+    .hero-featured-card {
+      max-width: 460px;
+    }
+  
+    .info-cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  
+    .reviews-layout,
+    .contact-layout,
+    .product-detail-layout,
+    .checkout-layout {
+      grid-template-columns: 1fr;
+    }
+  
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  /* Katta telefonlar va planshet portret (<= 768px) */
+  @media (max-width: 768px) {
+    .container {
+      padding: 0 16px;
+    }
+  
+    .utility-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 8px 0;
+    }
+  
+    .utility-controls {
+      width: 100%;
+      justify-content: space-between;
+    }
+  
+    .auth-buttons-group {
+      display: none;
+    }
+  
+    .action-pill span:not(.badge-count) {
+      display: none;
+    }
+  
+    .products-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+  
+    .categories-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+  
+    .filter-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  
+    .reviews-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .about-grid,
+    .why-us-list,
+    .form-row-2 {
+      grid-template-columns: 1fr;
+    }
+  
+    .info-cards-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .section-block {
+      padding: 46px 0;
+    }
+  
+    .product-media {
+      height: 175px;
+    }
+  
+    .product-body {
+      padding: 13px;
+    }
+  
+    .product-title {
+      font-size: 1.08rem;
+    }
+  
+    .product-card-actions {
+      grid-template-columns: 1fr;
+    }
+  
+    .modal-card {
+      padding: 20px 16px;
+    }
+  
+    .detail-img-box img {
+      height: 240px;
+    }
+  }
+  
+  /* Kichik ekranli telefonlar — iPhone SE, kichik Android (<= 480px) */
+  @media (max-width: 480px) {
+    html {
+      font-size: 15px;
+    }
+  
+    .brand-text strong {
+      font-size: 1.3rem;
+    }
+  
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      font-size: 1rem;
+    }
+  
+    .hero-section {
+      min-height: auto;
+    }
+  
+    .hero-cta-group {
+      flex-direction: column;
+    }
+  
+    .hero-cta-group .btn-primary-gold,
+    .hero-cta-group .btn-secondary-light {
+      width: 100%;
+    }
+  
+    .hero-stats {
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+  
+    .filter-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .filter-top-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  
+    .filter-sort-box {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .categories-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  
+    .cart-drawer {
+      max-width: 100%;
+    }
+  
+    .toast-container {
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      max-width: none;
+    }
+  }
